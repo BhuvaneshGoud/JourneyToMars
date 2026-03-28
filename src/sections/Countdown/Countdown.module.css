@@ -1,0 +1,255 @@
+.countdown {
+  position: relative;
+  min-height: 100vh;
+  padding: 4rem 1.5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  overflow: hidden;
+  background: var(--space-black);
+}
+
+.overlayGrid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.header {
+  text-align: center;
+  z-index: 1;
+}
+
+.tminus {
+  display: block;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 4px;
+  color: var(--glow-blue);
+  font-size: 0.95rem;
+}
+
+.sub {
+  font-family: "Exo 2", sans-serif;
+  color: var(--star-white);
+  opacity: 0.8;
+  margin-top: 0.4rem;
+}
+
+.clockDisplay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  z-index: 1;
+}
+
+.clockBlock {
+  min-width: 140px;
+  padding: 1rem 1.4rem;
+  border-radius: 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.clockValue {
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1;
+}
+
+.clockLabel {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: "Exo 2", sans-serif;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.flash {
+  animation: digitFlash 0.25s ease;
+}
+
+.liftoff {
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: var(--mars-orange);
+  text-shadow: 0 0 18px rgba(232, 101, 26, 0.6);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  z-index: 1;
+}
+
+.statCard {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2rem;
+  backdrop-filter: blur(12px);
+  border-left: 3px solid var(--mars-red);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.statCard:hover {
+  transform: translateY(-8px);
+  border-left-color: var(--mars-orange);
+  box-shadow: 0 20px 40px rgba(232, 101, 26, 0.2);
+}
+
+.statIcon {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.statLabel {
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 1px;
+  margin-bottom: 0.2rem;
+}
+
+.statValue {
+  font-size: 1.6rem;
+  font-family: "Exo 2", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.statUnit {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  font-family: "Exo 2", sans-serif;
+}
+
+.launchBtn {
+  margin: 1rem auto 0;
+  width: min(480px, 90vw);
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--star-white);
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+
+.launchBtn:hover {
+  background: linear-gradient(90deg, var(--mars-red), var(--mars-orange));
+  box-shadow: 0 15px 30px rgba(232, 101, 26, 0.3);
+  transform: translateY(-2px);
+}
+
+.particleLayer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mars-orange);
+  box-shadow: 0 0 8px rgba(232, 101, 26, 0.8);
+  animation: burst var(--duration) ease-out forwards;
+}
+
+.shake {
+  animation: screenShake 0.5s linear;
+}
+
+@keyframes screenShake {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes digitFlash {
+  0% {
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
+  }
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .clockBlock {
+    padding: 0.8rem 1rem;
+  }
+
+  .clockValue {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}

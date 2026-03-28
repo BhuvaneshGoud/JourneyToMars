@@ -1,0 +1,156 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  background: var(--space-black);
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+
+.loaderHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loaderGone {
+  display: none;
+}
+
+.logoWrap {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  width: 160px;
+  height: 160px;
+}
+
+.outer {
+  stroke: var(--glow-blue);
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  animation: drawCircle 1.6s ease-in-out forwards infinite;
+  opacity: 0.9;
+}
+
+.inner {
+  stroke: var(--mars-orange);
+  opacity: 0.6;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.mark {
+  position: absolute;
+  font-family: "Orbitron", sans-serif;
+  font-size: 42px;
+  color: var(--mars-orange);
+  text-shadow: 0 0 12px rgba(232, 101, 26, 0.8);
+  letter-spacing: 2px;
+}
+
+.status {
+  display: flex;
+  gap: 2px;
+  font-family: "Exo 2", sans-serif;
+  color: var(--star-white);
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.letter {
+  opacity: 0;
+  animation: letterFade 0.4s ease forwards;
+}
+
+.loadingBar {
+  width: min(420px, 80vw);
+  height: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 10px rgba(79, 195, 247, 0.2);
+}
+
+.fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--mars-red), var(--mars-orange));
+  animation: fillBar 1.2s ease-in-out forwards;
+}
+
+@media (max-width: 480px) {
+  .logoWrap {
+    width: 100px;
+    height: 100px;
+  }
+
+  .ring {
+    width: 100px;
+    height: 100px;
+  }
+
+  .mark {
+    font-size: 28px;
+  }
+
+  .status {
+    font-size: 12px;
+  }
+
+  .loadingBar {
+    width: 90vw;
+  }
+}
+
+@keyframes drawCircle {
+  from {
+    stroke-dashoffset: 283;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes fillBar {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes letterFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

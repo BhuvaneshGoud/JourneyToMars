@@ -1,0 +1,185 @@
+.landing {
+  position: relative;
+  min-height: 250vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a0a0f 0%, #1a0a05 60%, #0a0a0f 100%);
+}
+
+.marsGround {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 35%;
+}
+
+.lander {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+}
+
+.landerSvg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.entryGlow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(232, 101, 26, 0.5), transparent 60%);
+  filter: blur(10px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dustCloud {
+  position: absolute;
+  left: 50%;
+  top: 180px;
+  width: 180px;
+  height: 60px;
+  transform: translate(-50%, 0);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(139, 37, 0, 0.5),
+    rgba(139, 37, 0, 0)
+  );
+  filter: blur(14px);
+  opacity: 0;
+  z-index: 0;
+}
+
+.textReveal {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  z-index: 3;
+}
+
+.line {
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 2px;
+  color: var(--star-white);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(6px);
+}
+
+.touchdown {
+  font-size: 1.1rem;
+  color: var(--mars-orange);
+  box-shadow: 0 0 18px rgba(232, 101, 26, 0.6);
+}
+
+.dustLayer {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 160px;
+  pointer-events: none;
+}
+
+.dustParticle {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  width: 6px;
+  height: 6px;
+  background: var(--mars-orange);
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: dustParticle 0.9s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+.stats {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 3;
+}
+
+.statPill {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  font-family: "Exo 2", sans-serif;
+  letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+}
+
+@keyframes dustParticle {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .lander {
+    width: 160px;
+    height: 160px;
+  }
+
+  .textReveal {
+    top: 14%;
+  }
+
+  .stats {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .line {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing {
+    min-height: 180vh;
+  }
+
+  .lander {
+    transform: translateX(-50%) scale(0.6);
+  }
+
+  .line {
+    font-size: 0.85rem;
+  }
+
+  .touchdown {
+    font-size: 1rem;
+  }
+}
