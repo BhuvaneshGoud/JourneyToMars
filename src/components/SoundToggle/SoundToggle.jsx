@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react"
 import styles from "./SoundToggle.module.css"
 
 export default function SoundToggle() {
-  const [muted, setMuted] = useState(false)
+  // Start muted so the first user click enables audio (avoids autoplay blocking).
+  const [muted, setMuted] = useState(true)
   const ctxRef = useRef(null)
   const nodesRef = useRef(null)
 
@@ -53,6 +54,10 @@ export default function SoundToggle() {
 
     ctxRef.current = ctx
     nodesRef.current = { osc, osc2, lfo, gain }
+
+    if (ctx.state === "suspended") {
+      await ctx.resume()
+    }
   }
 
   const stopHum = () => {
